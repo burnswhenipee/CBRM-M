@@ -56,3 +56,7 @@ Now:
 - The program file is now `CBRM-M.exe`, matching the repository name
 - The version in the exe's Properties > Details is taken from the release tag (e.g. v2.1.0 → 2.1.0)
 - Removed the old `Compiled` folder (the original program's v1.2 build) from the repository
+
+## Planned for the next update
+
+- Image folders: when a folder has images of its own *and* a folder inside it, the images are used and the inner folder is ignored (as intended). Add a warning saying so, e.g. "…\Comic : has its own images, so the folder inside it (Extras) was ignored", so the skipped folder isn't silent
