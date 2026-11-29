@@ -29,7 +29,7 @@ Now:
 - New conversions: CBR/CBZ → image folders, PDF → image folders, image folders → CBZ and image folders → PDF
 - Removed "Compress images to reduce file size": images are always kept at their original resolution and quality
 - Folders are no longer processed recursively: only the files directly inside the selected folder are converted
-- "Image folders" means the subfolders of the selected folder: each is treated as one comic made of the images directly inside it, and named after the subfolder; subfolders without images are skipped with a warning
+- "Image folders" means the subfolders of the selected folder: each is treated as one comic made of the images directly inside it, and named after the subfolder. If a subfolder has no images of its own but holds exactly one folder of images (as some archives unpack), those images are used. Subfolders with no usable images, or with several folders inside, get an error
 - Fixed: pages in different subfolders of an archive (e.g. one folder per chapter) with the same file name overwrote each other, losing pages
 - Only images are taken from CBR/CBZ files; anything else inside (PDFs, text files, etc.) is ignored, with one warning per file
 - Folders inside CBR/CBZ files are kept: "Image folders" output recreates them, and PDF output takes the pages folder by folder in reading order (a single folder wrapping everything is dropped)
