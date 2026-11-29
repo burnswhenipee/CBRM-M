@@ -201,10 +201,18 @@ namespace CbrConverter
         private string FindImageFolder(string folder)
         {
             string made = _To == Format.Pdf ? "PDF" : "CBZ";
-            if (ImagesIn(folder).Count > 0)
-                return folder;
-
             var subfolders = Directory.GetDirectories(folder);
+            if (ImagesIn(folder).Count > 0)
+            {
+                // the folder's own images win; say so, so a skipped folder isn't silently left out
+                if (subfolders.Length == 1)
+                    evnt_WarningNotify(this, string.Format("{0} : has its own images, so the folder inside it ({1}) was ignored", folder, Path.GetFileName(subfolders[0])));
+                else if (subfolders.Length > 1)
+                    evnt_WarningNotify(this, string.Format("{0} : has its own images, so the {1} folders inside it ({2}) were ignored",
+                        folder, subfolders.Length, string.Join(", ", subfolders.Select(Path.GetFileName).OrderBy(n => n, StringComparer.CurrentCultureIgnoreCase))));
+                return folder;
+            }
+
             if (subfolders.Length == 0)
                 throw new Exception(string.Format("no images found in this folder, so no {0} was made", made));
             if (subfolders.Length > 1)

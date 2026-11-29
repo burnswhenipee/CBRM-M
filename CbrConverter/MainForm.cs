@@ -53,6 +53,7 @@ namespace CbrConverter
         {
             InitializeComponent();
             this.Icon = Program.AppIcon;
+            lbl_Version.Text = VersionText();
             PdfFunctions.evnt_UpdateCurBar += new PdfFunctions.UpdateCurrentBar(UpdateCurrBar);
             EnableDragDrop(this);
 
@@ -61,6 +62,22 @@ namespace CbrConverter
 
             if (File.Exists(startPath) || Directory.Exists(startPath))
                 SetSource(Path.GetFullPath(startPath));
+        }
+
+        /// <summary>
+        /// "Version 2.1.2 · built 2026-11-29 17:03 UTC" for a release (the version comes from the release tag),
+        /// "Test build · built ..." for any other build; the build time tells test builds apart
+        /// </summary>
+        private static string VersionText()
+        {
+            var assembly = typeof(MainForm).Assembly;
+            string version = assembly.GetCustomAttributes(typeof(System.Reflection.AssemblyInformationalVersionAttribute), false)
+                .Cast<System.Reflection.AssemblyInformationalVersionAttribute>().Select(a => a.InformationalVersion).FirstOrDefault()
+                ?? assembly.GetName().Version.ToString(3);
+            string built = assembly.GetCustomAttributes(typeof(System.Reflection.AssemblyMetadataAttribute), false)
+                .Cast<System.Reflection.AssemblyMetadataAttribute>().Where(a => a.Key == "BuildTime").Select(a => a.Value).FirstOrDefault();
+            string name = version == "test" ? "Test build" : "Version " + version;
+            return built == null ? name : name + " · built " + built;
         }
 
         protected override void OnShown(EventArgs e)

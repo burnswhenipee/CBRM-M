@@ -30,6 +30,7 @@ Now:
 - Removed "Compress images to reduce file size": images are always kept at their original resolution and quality
 - Folders are no longer processed recursively: only the files directly inside the selected folder are converted
 - "Image folders" means the subfolders of the selected folder: each is treated as one comic made of the images directly inside it, and named after the subfolder. If a subfolder has no images of its own but holds exactly one folder of images (as some archives unpack), those images are used. Subfolders with no usable images, or with several folders inside, get an error
+- Image folders that have images of their own *and* folders inside them use their own images, with a warning naming the inner folders that were ignored
 - Fixed: pages in different subfolders of an archive (e.g. one folder per chapter) with the same file name overwrote each other, losing pages
 - Only images are taken from CBR/CBZ files; anything else inside (PDFs, text files, etc.) is ignored, with one warning per file
 - Folders inside CBR/CBZ files are kept: "Image folders" output recreates them, and PDF output takes the pages folder by folder in reading order (a single folder wrapping everything is dropped)
@@ -55,4 +56,5 @@ Now:
 - Publishing a release on GitHub builds the program and attaches the .exe (and a zip with the license files) to it
 - The program file is now `CBRM-M.exe`, matching the repository name
 - The version in the exe's Properties > Details is taken from the release tag (e.g. v2.1.0 → 2.1.0)
+- A small line under the log shows the version and build time, e.g. "Version 2.1.2 · built 2026-11-29 17:22 UTC"; builds that aren't releases say "Test build" instead of a version
 - Removed the old `Compiled` folder (the original program's v1.2 build) from the repository

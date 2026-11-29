@@ -16,6 +16,8 @@
     <Company />
     <Copyright>Copyright © 2012-2026 the cbr-converter, CbrPdfConverter and CBRMix&amp;Match contributors</Copyright>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <!-- "test" marks builds that aren't releases; the release workflow sets it to the release version -->
+    <InformationalVersion>test</InformationalVersion>
     <Nullable>disable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>
   </PropertyGroup>
@@ -24,6 +26,11 @@
     <PackageReference Include="iTextSharp" Version="5.5.13.4" />
     <PackageReference Include="PdfPig" Version="0.1.16" />
     <PackageReference Include="SharpCompress" Version="0.50.7" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- shown under the log, so test builds with the same version can be told apart -->
+    <AssemblyMetadata Include="BuildTime" Value="$([System.DateTime]::UtcNow.ToString('yyyy-MM-dd HH:mm')) UTC" />
   </ItemGroup>
 
   <ItemGroup>
