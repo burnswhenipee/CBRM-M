@@ -154,21 +154,15 @@ namespace CbrConverter
         /// </summary>
         private void ConvertImageFolder(string folder)
         {
-            var images = Directory.GetFiles(folder)
-                .Where(f => PdfImageExtensions.Contains(Path.GetExtension(f).ToLower()) || OtherImageExtensions.Contains(Path.GetExtension(f).ToLower()))
-                .OrderBy(f => f, StringComparer.CurrentCultureIgnoreCase)
-                .ToList();
-            if (images.Count == 0)
-            {
-                evnt_WarningNotify(this, string.Format("{0} : no images found in this folder, so no {1} was made", folder, _To == Format.Pdf ? "PDF" : "CBZ"));
-                return;
-            }
-
+            // named after the folder that was found, even when the images sit one level further in
             outputBase = Path.Combine(DataAccess.Instance.g_Output_dir, Path.GetFileName(folder));
+            string imageDir = FindImageFolder(folder);
+            var images = ImagesIn(imageDir);
+
             Directory.CreateDirectory(DataAccess.Instance.g_Output_dir);
             if (_To == Format.Pdf)
             {
-                GeneratePdf(folder, 100, false);
+                GeneratePdf(imageDir, 100, false);
                 return;
             }
 
@@ -190,6 +184,34 @@ namespace CbrConverter
             // stopped halfway: don't leave an incomplete CBZ behind
             if (!DataAccess.Instance.g_Processing)
                 File.Delete(savedfile);
+        }
+
+        private static List<string> ImagesIn(string dir)
+        {
+            return Directory.GetFiles(dir)
+                .Where(IsImage)
+                .OrderBy(f => f, StringComparer.CurrentCultureIgnoreCase)
+                .ToList();
+        }
+
+        /// <summary>
+        /// The folder holding a comic's images: the folder itself, or, when it has no images of its own,
+        /// the single folder inside it (archives are often unpacked with the pages in a folder of their own)
+        /// </summary>
+        private string FindImageFolder(string folder)
+        {
+            string made = _To == Format.Pdf ? "PDF" : "CBZ";
+            if (ImagesIn(folder).Count > 0)
+                return folder;
+
+            var subfolders = Directory.GetDirectories(folder);
+            if (subfolders.Length == 0)
+                throw new Exception(string.Format("no images found in this folder, so no {0} was made", made));
+            if (subfolders.Length > 1)
+                throw new Exception(string.Format("no images directly in this folder, and it has {0} folders inside it, so it isn't clear which one holds the pages; no {1} was made", subfolders.Length, made));
+            if (ImagesIn(subfolders[0]).Count == 0)
+                throw new Exception(string.Format("no images in this folder or in the folder inside it ({0}), so no {1} was made", Path.GetFileName(subfolders[0]), made));
+            return subfolders[0];
         }
 
         /// <summary>
