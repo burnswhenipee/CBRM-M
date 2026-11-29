@@ -61,6 +61,7 @@
             this.lbl_LogHeading = new System.Windows.Forms.Label();
             this.btn_ClearLog = new System.Windows.Forms.Button();
             this.listViewLog = new System.Windows.Forms.ListView();
+            this.lbl_Version = new System.Windows.Forms.Label();
             this.columnHeaderTime = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.columnHeaderType = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.columnHeaderInfo = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
@@ -89,11 +90,12 @@
             this.layoutRoot.Controls.Add(this.layoutActions, 0, 9);
             this.layoutRoot.Controls.Add(this.layoutLogHeader, 0, 10);
             this.layoutRoot.Controls.Add(this.listViewLog, 0, 11);
+            this.layoutRoot.Controls.Add(this.lbl_Version, 0, 12);
             this.layoutRoot.Dock = System.Windows.Forms.DockStyle.Fill;
             this.layoutRoot.Location = new System.Drawing.Point(0, 0);
             this.layoutRoot.Name = "layoutRoot";
-            this.layoutRoot.Padding = new System.Windows.Forms.Padding(12, 6, 12, 12);
-            this.layoutRoot.RowCount = 12;
+            this.layoutRoot.Padding = new System.Windows.Forms.Padding(12, 6, 12, 6);
+            this.layoutRoot.RowCount = 13;
             this.layoutRoot.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.layoutRoot.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.layoutRoot.RowStyles.Add(new System.Windows.Forms.RowStyle());
@@ -106,6 +108,7 @@
             this.layoutRoot.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.layoutRoot.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.layoutRoot.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.layoutRoot.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.layoutRoot.Size = new System.Drawing.Size(624, 681);
             this.layoutRoot.TabIndex = 0;
             //
@@ -463,6 +466,16 @@
             this.listViewLog.KeyDown += new System.Windows.Forms.KeyEventHandler(this.listViewLog_KeyDown);
             this.listViewLog.Resize += new System.EventHandler(this.listViewLog_Resize);
             //
+            // lbl_Version
+            //
+            this.lbl_Version.Anchor = System.Windows.Forms.AnchorStyles.Right;
+            this.lbl_Version.AutoSize = true;
+            this.lbl_Version.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.lbl_Version.ForeColor = System.Drawing.SystemColors.GrayText;
+            this.lbl_Version.Margin = new System.Windows.Forms.Padding(0, 4, 0, 0);
+            this.lbl_Version.Name = "lbl_Version";
+            this.lbl_Version.Text = "Version";
+            //
             // columnHeaderTime
             //
             this.columnHeaderTime.Text = "Time";
@@ -542,6 +555,7 @@
         private System.Windows.Forms.Label lbl_LogHeading;
         private System.Windows.Forms.Button btn_ClearLog;
         private System.Windows.Forms.ListView listViewLog;
+        private System.Windows.Forms.Label lbl_Version;
         private System.Windows.Forms.ColumnHeader columnHeaderTime;
         private System.Windows.Forms.ColumnHeader columnHeaderType;
         private System.Windows.Forms.ColumnHeader columnHeaderInfo;

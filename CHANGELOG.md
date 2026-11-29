@@ -55,6 +55,7 @@ Now:
 - Publishing a release on GitHub builds the program and attaches the .exe (and a zip with the license files) to it
 - The program file is now `CBRM-M.exe`, matching the repository name
 - The version in the exe's Properties > Details is taken from the release tag (e.g. v2.1.0 → 2.1.0)
+- A small line under the log shows the version and build time, e.g. "Version 2.1.2 · built 2026-11-29 17:22 UTC"; builds that aren't releases say "Test build" instead of a version
 - Removed the old `Compiled` folder (the original program's v1.2 build) from the repository
 
 ## Planned for the next update

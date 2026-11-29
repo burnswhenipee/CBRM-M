@@ -31,6 +31,7 @@ jobs:
             -p:IncludeNativeLibrariesForSelfExtract=true `
             -p:EnableCompressionInSingleFile=true `
             -p:Version=$version `
+            -p:InformationalVersion=$version `
             -o publish
 
       - name: Package
