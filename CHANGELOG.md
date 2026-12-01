@@ -58,3 +58,7 @@ Now:
 - The version in the exe's Properties > Details is taken from the release tag (e.g. v2.1.0 → 2.1.0)
 - A small line under the log shows the version and build time, e.g. "Version 2.1.2 · built 2026-11-29 17:22 UTC"; builds that aren't releases say "Test build" instead of a version
 - Removed the old `Compiled` folder (the original program's v1.2 build) from the repository
+
+## Planned for the next update
+
+- PDFs whose pages are built from layered images (Archive.org's LuraDocument compression: a low-resolution background plus a masked high-resolution foreground) currently fail with the unhelpful "Parameter is not valid." when merging. Detect them and report one clear error per file instead, worded: "…\Rosie_161_1983.pdf : this PDF uses Archive.org-style layered compression (LuraDocument), so its pages may be of compressed quality; no images were extracted". Keep it an error (nothing is converted). These files can be replaced with Archive.org's JP2 downloads
