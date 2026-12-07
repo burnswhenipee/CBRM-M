@@ -62,3 +62,5 @@ Now:
 ## Planned for the next update
 
 - PDFs whose pages are built from layered images (Archive.org's LuraDocument compression: a low-resolution background plus a masked high-resolution foreground) currently fail with the unhelpful "Parameter is not valid." when merging. Detect them and report one clear error per file instead, worded: "…\Rosie_161_1983.pdf : this PDF uses Archive.org-style layered compression (LuraDocument), so its pages may be of compressed quality; no images were extracted". Keep it an error (nothing is converted). These files can be replaced with Archive.org's JP2 downloads
+- Making a PDF must be all or nothing: if any image can't be added, make no PDF for that folder or file, and name the image that failed in the error. Currently the PDF is still written with the page missing (seen with "…\Cavalier Vol 14 No 132 (1964 06) : The page size must be smaller than 14400 by 14400. It's 6451 by 18159.")
+- Images too large for a PDF page (the PDF limit is 14400 units per side; pages are sized to the image's pixels) should go on a scaled-down page at full resolution instead of failing, so no pixels are lost
